@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Nia and Pip: The Lantern Trail</title>
+<title>Nia and Pip: Women of Faith</title>
 <style>
 :root{--bg:#fbf6e9;--card:#fffdf6;--ink:#22303a;--accent:#1f6f78;--soft:#e4f0ee;--good:#2e6b30;--warm:#9a4a12;--size:20px;--space:.04em}
 *{box-sizing:border-box}
@@ -27,120 +27,27 @@ button:disabled{opacity:.45;cursor:default}
 input[type=text]{width:100%;border:3px solid var(--accent);border-radius:14px;padding:12px;background:#fff}
 .small{font-size:.8em}
 select{border:2px solid var(--accent);border-radius:10px;background:#fff;padding:6px}
+.cards{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.cards button{min-height:96px;text-align:center;overflow-wrap:anywhere}
+.done{border-color:var(--good);background:#e6f3e2}.sel{background:#ffe38a}
+blockquote{margin:8px 0;padding:8px 14px;border-left:6px solid var(--accent);background:var(--soft);border-radius:8px}
 button.hear{background:#6b3fa0;border-color:#6b3fa0;color:#fff}
 </style>
 </head>
 <body>
 <main id="app"></main>
 <script>
-const W=(w,parts,means,clue,ex)=>({w,parts,means,clue,ex});
-const C=(w,s,choices,why)=>({w,s,choices,why}); // first choice is correct
-const LEVELS=[
-{name:"Trailhead",note:"warm-up words",
-words:[
-W("unhelpful",["un","help","ful"],["not","give aid","full of"],"not giving any help","A torn map is unhelpful."),
-W("rebuild",["re","build"],["again","make"],"to make something again","We can rebuild the fort."),
-W("preview",["pre","view"],["before","look"],"a look at something before it starts","Nia got a preview of the trail."),
-W("careless",["care","less"],["attention","without"],"without paying attention","A careless step can trip you."),
-W("kindness",["kind","ness"],["gentle and caring","the state of being"],"being gentle and caring","Her kindness made a new friend."),
-W("disagree",["dis","agree"],["not","think the same"],"to not think the same way","Friends can disagree and still care.")],
-extra:["ing","mis","er","est"],
-clues:[
-C("brave","Nia was scared, but she was brave and crossed the dark bridge anyway.",["doing something even when scared","very sleepy","hard to find"],"The words \"scared, but\" and \"anyway\" show she kept going."),
-C("enormous","The enormous tree was so wide that ten children could not reach around it.",["very big","very old","very noisy"],"Ten children could not reach around it."),
-C("whisper","\"Whisper,\" said Nia. \"If we talk loudly, the owl will wake.\"",["speak very softly","run very fast","sing a song"],"It is the opposite of talking loudly."),
-C("exhausted","After climbing all day, Pip was exhausted and fell asleep standing up.",["very tired","very happy","very hungry"],"He climbed all day and fell asleep."),
-C("ancient","The ancient gate was covered in moss and had stood for a thousand years.",["very old","brand new","bright green"],"It had stood for a thousand years."),
-C("cheap or thrifty","Which word sounds kinder for someone who saves money carefully?",["thrifty","cheap","Both sound the same"],"Both are about saving money. \"Thrifty\" sounds like praise. \"Cheap\" sounds like a complaint.")],
-story:{title:"The Dark Bridge",text:["Nia tucked Pip, her stuffed teddy bear,","into her backpack.","The lantern on the hill","had gone out,","and the village could not see the path home.","At the old bridge,","the boards creaked.","Nia's knees shook.","\"I can be scared and still go,\"","she told Pip.","Then she took one careful step,","and then another."],
-qs:[["Why does Nia go up the hill?",["The lantern had gone out","She lost her backpack","She wanted to sleep"]],["How does Nia feel at the bridge?",["Scared","Bored","Angry"]],["What shows that Nia has courage?",["She keeps going while scared","She never feels afraid","She runs home"]]]}},
-{name:"Climb",note:"longer words",
-words:[
-W("fearlessness",["fear","less","ness"],["being afraid","without","the state of being"],"the state of being without fear","The crowd cheered her fearlessness."),
-W("misunderstand",["mis","understand"],["wrongly","get the meaning"],"to get the meaning wrong","Read it again so you do not misunderstand."),
-W("transport",["trans","port"],["across","carry"],"to carry from one place to another","Boats transport people over the river."),
-W("invisible",["in","vis","ible"],["not","see","able to be"],"not able to be seen","The wind is invisible."),
-W("unbreakable",["un","break","able"],["not","crack apart","able to be"],"not able to be broken","Their promise felt unbreakable."),
-W("disappear",["dis","appear"],["the opposite of","come into sight"],"to go out of sight","The stars disappear at sunrise.")],
-extra:["re","ful","pre","ment"],
-clues:[
-C("reluctant","Pip's button eyes seemed reluctant, as if he did not want to enter the cave.",["not wanting to do something","eager to begin","unable to see"],"\"As if he did not want to\" explains the word."),
-C("determined","The path was steep, but Nia was determined and would not turn back.",["firmly decided to keep going","completely lost","a little bit silly"],"She would not turn back."),
-C("scarce","Water was scarce on the mountain, so they shared every last sip.",["hard to get because there is little","very cold","easy to find"],"They had to share every sip."),
-C("observe","Nia stayed still to observe the deer, noticing its ears, legs, and tail.",["watch closely","chase away","draw a map of"],"She stayed still and noticed details."),
-C("vanish","One moment the trail was there. The next, fog made it vanish.",["go out of sight","grow wider","turn muddy"],"It was there, and then the fog hid it."),
-C("curious or nosy","Which word sounds kinder for someone who asks many questions?",["curious","nosy","Both sound the same"],"\"Curious\" sounds like praise. \"Nosy\" sounds like a complaint.")],
-story:{title:"The Cave of Echoes",text:["The trail led Nia and Pip","into a cave","where every sound came back twice.","\"Turn back!\"","a voice boomed.","Nia's heart pounded,","but she stopped to listen.","The voice was small","and it was crying.","Behind a rock","sat a lost young goat,","and the cave had made its bleats sound huge.","Nia could have hurried past.","Instead,","she gave the goat her scarf","and led it toward the light."],
-qs:[["What made the small voice sound huge?",["The echo in the cave","A giant","The wind in the trees"]],["What does Nia do before deciding what is happening?",["She stops to listen","She hides in her backpack","She shouts back"]],["What is the best lesson of this part?",["Brave people can stop, listen, and help","Caves are always safe","Never wear a scarf"]]]}},
-{name:"Summit",note:"6th grade words with Latin and Greek parts",
-words:[
-W("inspector",["in","spect","or"],["into","look","a person who"],"a person who looks closely into things","The inspector checked every board."),
-W("prediction",["pre","dict","ion"],["before","say","the act or result of"],"something said before it happens","Her prediction of rain was right."),
-W("construction",["con","struct","ion"],["together","build","the act or result of"],"the act of building","Construction of the tower took a year."),
-W("interrupt",["inter","rupt"],["between","break"],"to break in while something is happening","Please do not interrupt the story."),
-W("destructive",["de","struct","ive"],["undo","build","tending to"],"causing great damage","The destructive storm knocked down trees."),
-W("telescope",["tele","scope"],["far","look at"],"a tool for seeing far away","Nia saw the village through a telescope.")],
-extra:["port","ex","able","graph"],
-clues:[
-C("resilient","Nia fell twice, but she was resilient: she brushed herself off and tried again.",["able to recover and keep going","easy to upset","very quiet"],"The part after the colon shows what she did."),
-C("perilous","The ledge was perilous; one wrong step could send a climber tumbling.",["dangerous","comfortable","beautiful"],"One wrong step could make a climber fall."),
-C("hesitate","Do not hesitate, the guide warned. If you wait too long, the tide will cover the path.",["pause before acting","shout loudly","look behind you"],"\"If you wait too long\" is the clue."),
-C("abundant","Unlike the bare cliffs, the valley had abundant berries, enough for everyone twice over.",["more than enough","very few","sour"],"\"Unlike the bare cliffs\" and \"enough for everyone twice over.\""),
-C("conceal","Thick vines helped conceal the door, so travelers walked right past it.",["hide","open","decorate"],"Travelers did not notice the door."),
-C("confident or arrogant","Which word describes someone who trusts their skills without looking down on others?",["confident","arrogant","Both mean the same"],"\"Arrogant\" means acting better than others, so it has a negative feel.")],
-story:{title:"The Summit Lantern",text:["At the summit,","the great lantern stood cold and dark.","Its glass was cracked,","and the wind was fierce.","Nia's first match went out.","So did her second.","\"I predict we will fail,\"","she imagined Pip saying.","\"Then let's change the prediction,\"","she answered.","She built a wall of flat stones","to block the wind,","struck her last match,","and shielded the flame with both hands.","Far below,","one window after another began to glow","as the village answered her light."],
-qs:[["Why did the first matches go out?",["The wind was fierce","The matches were painted","Pip blew them out"]],["How does Nia solve the problem?",["She builds a wall to block the wind","She waits until summer","She asks the village to climb up"]],["What does \"let's change the prediction\" mean?",["Let's act so that we do not fail","Let's guess a different number","Let's go home"]]]}}
-];
-LEVELS[0].fact={title:"True Facts: Why Lanterns Have Glass",text:["A lantern holds a flame.","The flame needs air","to keep burning.","Strong wind can blow it out.","Glass sides block the wind.","Small openings","still let air get in.","The glass is clear,","so the light can shine through."],
-qs:[["What does a flame need to keep burning?",["Air","Glass","Darkness"]],["What would most likely happen if a lantern had no openings at all?",["The flame would go out","The flame would grow huge","The glass would turn into wood"]]]};
-LEVELS[1].fact={title:"True Facts: Lighthouses",text:["A lighthouse is a tall tower","with a bright light on top.","It helps sailors at night.","The light can warn them","about rocks or shallow water.","Many lighthouses flash","in their own special pattern.","Sailors can check the pattern","on a chart","to learn which lighthouse they see."],
-qs:[["Why is the light placed high on a tower?",["So ships can see it from far away","So birds can rest on it","So the rocks stay warm"]],["Why is it useful for nearby lighthouses to flash differently?",["Sailors can work out where they are","The lights use no power","The towers can be shorter"]]]};
-LEVELS[2].fact={title:"True Facts: A Clever Lens",text:["In the 1820s,","a French scientist named Augustin Fresnel","designed a new kind of lens","for lighthouses.","Instead of one thick piece of glass,","it used rings of glass.","The rings bent the light","into a strong beam.","The lens was thinner and lighter","than a solid lens","of the same strength,","and sailors could see the light","from much farther away."],
-qs:[["How was the Fresnel lens different from a solid lens?",["It used rings of glass and was lighter","It was made of wood","It made its own flame"]],["Why would many lighthouses want this lens?",["A stronger beam could warn ships sooner","A heavier lens is easier to move","Sailors no longer needed to look"]]]};
-const GAMES=[["build","Word Forge","Build words from parts","🐰"],["clue","Trail Clues","Find what words mean","🦉"],["spell","Spell Bridge","Spell the words","🐢"],["story","Story Lantern","Read and think","🦁"]];
-let st={level:0,done:{},size:20,space:.04,rate:.8};
-try{Object.assign(st,JSON.parse(localStorage.getItem("lantern")||"{}"))}catch(e){}
-const save=()=>{try{localStorage.setItem("lantern",JSON.stringify(st))}catch(e){}};
-const app=document.getElementById("app");
-const canSpeak="speechSynthesis"in window;
-let token=0;
-function stop(){token++;if(canSpeak)speechSynthesis.cancel()}
-function say(t,onend){if(!canSpeak)return;const u=new SpeechSynthesisUtterance(t);u.rate=st.rate;u.lang="en-US";if(onend)u.onend=onend;speechSynthesis.speak(u)}
-function el(tag,attrs={},...kids){const n=document.createElement(tag);for(const[k,v]of Object.entries(attrs)){if(k.startsWith("on"))n[k]=v;else if(v!==false&&v!=null)n.setAttribute(k,v===true?"":v)}n.append(...kids.filter(k=>k!=null&&k!==false));return n}
-const btn=(label,fn,attrs={})=>el("button",{type:"button",onclick:fn,...attrs},label);
-const listen=(t,label="🔊 Hear it")=>canSpeak?btn(label,()=>{stop();say(t)},{class:"hear"}):null;
-const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
-function apply(){const r=document.documentElement.style;r.setProperty("--size",st.size+"px");r.setProperty("--space",st.space+"em")}
-function screen(...kids){stop();app.replaceChildren(...kids.filter(Boolean));window.scrollTo(0,0)}
-const HELP={"Word Forge":"Tap the word parts in order. Then tap Check.","Trail Clues":"Read the sentence. Then tap the best answer.","Spell Bridge":"Look at the word. Tap Hide it. Type the word, then tap Check.","Story Lantern":"Tap Read with me. Read it again yourself. Then tap I read it twice. There are two parts: a story, then true facts."};
-const HOW=["Tap a level: Trailhead, Climb, or Summit.","Tap a game.","Follow the words at the top of the game.","Tap Next to keep going.","Tap Map to go back."];
-const MEANS=[["Trailhead","Start here. The easiest words."],["Climb","The middle level. Longer words."],["Summit","The top level. The hardest words."]];
-function guide(){return el("div",{class:"card"},el("h2",{},"How to play"),el("ol",{},...HOW.map(t=>el("li",{},t))),el("h2",{},"What the levels mean"),...MEANS.map(([a,b])=>el("p",{},el("strong",{},a+": "),b)),el("div",{class:"row"},listen("How to play. "+HOW.join(" ")+" What the levels mean. "+MEANS.map(m=>m.join(". ")).join(" "),"🔊 Hear the directions")))}
-function head(title,i,n){return el("div",{},el("div",{class:"row"},btn("← Map",home)),el("h1",{},title),el("div",{class:"msg"},HELP[title]),el("div",{class:"row"},listen(HELP[title],"🔊 Hear the directions")),i!=null?el("p",{},`Step ${i+1} of ${n}`):null)}
-function picker(label,opts,val,fn){const s=el("select",{onchange:e=>{fn(+e.target.value);save();apply()}},...opts.map(([v,t])=>el("option",{value:v,selected:v==val},t)));return el("label",{},label+" ",s)}
+const CH=[{"title": "Courage and Loyalty", "women": [{"name": "Esther", "emoji": "👑", "story": ["Esther was a Jewish queen", "in the land of Persia.", "A man named Haman", "made a plan to destroy her people.", "Going to the king without being called", "could cost Esther her life.", "She asked her people to fast,", "which means to go without food for a time.", "Then she bravely went to the king,", "and her people were saved."], "verse": "And who knows if perhaps you have come to the kingdom for such a time as this?", "ref": "Esther 4:14", "word": "courage", "mean": "doing what is right even when you feel afraid", "where": "At school", "ask": "Some classmates are making fun of a new girl. What will Nia do?", "choices": [["Sit by the new girl and tell a trusted adult", "The new girl smiles. The teacher steps in to help. Nia felt nervous, but she did it."], ["Look away and say nothing", "The teasing goes on. The new girl eats alone, and Nia keeps thinking about it."], ["Laugh so the others will like her", "The new girl looks hurt. Nia feels heavy inside."]], "lesson": "Courage can mean speaking up for someone and getting help."}, {"name": "Ruth", "emoji": "🌾", "story": ["Ruth was from the land of Moab.", "Her husband died.", "Naomi, her husband's mother,", "was going home to Bethlehem.", "Ruth chose to stay with her.", "She worked hard", "gathering grain in the fields", "so they would have food.", "A kind man named Boaz helped them,", "and later Ruth married him."], "verse": "For wherever you go, I will go, and wherever you live, I will live; your people will be my people, and your God will be my God.", "ref": "Ruth 1:16", "word": "loyal", "mean": "staying true to someone, even when it is hard", "where": "At home", "ask": "Nia promised to help Grandma fold laundry. A friend calls to play. What will Nia do?", "choices": [["Keep her promise, then ask to play after", "Grandma is thankful. The work goes fast, and there is still time to play."], ["Slip away while Grandma is not looking", "Grandma folds alone and wonders where Nia went."], ["Say she will help later, then forget", "The basket is still full at bedtime."]], "lesson": "Loyalty means people can count on you."}], "match": [["courage", "doing right even when afraid"], ["loyal", "staying true to someone"], ["fast", "go without food for a time"], ["grain", "seeds such as wheat or barley"]], "memory": [["Esther", "Went to the king"], ["Ruth", "Stayed with Naomi"], ["👑", "Queen"], ["🌾", "Grain"]]}, {"title": "Hope and Prayer", "women": [{"name": "Naomi", "emoji": "🏡", "story": ["Naomi moved to Moab", "with her family.", "There her husband", "and her two sons died.", "She felt very sad and empty.", "She went home to Bethlehem,", "and Ruth came with her.", "Later, Ruth had a baby boy", "named Obed.", "Naomi held her grandson", "and had joy again."], "verse": "May the LORD show you loving devotion, as you have shown to your dead and to me.", "ref": "Ruth 1:8", "word": "devotion", "mean": "deep, faithful love", "where": "At home", "ask": "Nia's little cousin is sad because he misses his dad. What will Nia do?", "choices": [["Sit with him, listen, and tell a grown-up", "He feels less alone. A grown-up helps him call his dad."], ["Tell him to stop crying", "He cries harder and goes to hide."], ["Turn up the TV", "He sits by himself, still sad."]], "lesson": "Faithful love stays close when someone hurts."}, {"name": "Hannah", "emoji": "🙏", "story": ["Hannah wanted a child very much,", "but she did not have one.", "She was so sad", "that she could not eat.", "She went to the house of the LORD", "and poured out her heart in prayer.", "She made a promise to God.", "God gave her a son, Samuel.", "Hannah kept her promise", "and brought Samuel to serve God."], "verse": "I prayed for this boy, and since the LORD has granted me what I asked of Him,", "ref": "1 Samuel 1:27", "word": "prayer", "mean": "talking to God", "where": "At school", "ask": "Nia is worried about a big reading test. What will Nia do?", "choices": [["Pray, practice, and ask her teacher for help", "She still feels a little nervous, but she is ready to try her best."], ["Worry all night and tell no one", "She is tired in the morning and the worry feels bigger."], ["Copy from a friend's paper", "Her teacher cannot see what Nia needs help with, and Nia feels bad."]], "lesson": "We can pray about our worries and also do our part. God's answer may not be the one we expect."}], "match": [["devotion", "deep, faithful love"], ["prayer", "talking to God"], ["promise", "words that say you will surely do it"], ["joy", "great gladness"]], "memory": [["Naomi", "Held her grandson"], ["Hannah", "Prayed for a son"], ["👶", "Samuel"], ["🏡", "Going home"]]}, {"title": "Trust and Belief", "women": [{"name": "Mary, mother of Jesus", "emoji": "⭐", "story": ["God sent an angel named Gabriel", "to a young woman named Mary.", "The angel said", "she would have a son", "and name him Jesus.", "Mary was surprised", "and asked how this could be.", "The angel said", "nothing is impossible with God.", "Mary trusted God", "and said yes."], "verse": "I am the Lord's servant. May it happen to me according to your word.", "ref": "Luke 1:38", "word": "servant", "mean": "a person who is ready to serve", "where": "At home", "ask": "Mom asks Nia to set the table while Nia is reading. What will Nia do?", "choices": [["Mark her page and help with a willing heart", "Dinner is ready sooner, and Mom gives her a warm hug."], ["Pretend she did not hear", "Mom has to ask again and looks tired."], ["Help, but stomp and complain", "The table gets set, but the room feels grumpy."]], "lesson": "A servant's heart helps willingly."}, {"name": "Martha", "emoji": "🍞", "story": ["Martha welcomed Jesus into her home.", "She was busy getting things ready", "and felt upset.", "Jesus gently told her", "she was worried about many things.", "Later, her brother Lazarus died.", "Even in her sadness,", "Martha said she believed in Jesus.", "Then Jesus brought Lazarus back to life."], "verse": "Yes, Lord, I believe that You are the Christ, the Son of God, who was to come into the world.", "ref": "John 11:27", "word": "believe", "mean": "to trust that something is true", "where": "At school", "ask": "A group project is going wrong and Nia feels upset. What will Nia do?", "choices": [["Take a breath, pray, and calmly ask the group to share the jobs", "The group makes a plan, and Nia does not have to carry it all."], ["Do every job herself and stay angry", "The work gets heavy, and Nia snaps at a friend."], ["Quit and put her head down", "The project stays stuck."]], "lesson": "We can bring our worries to Jesus and ask others for help."}], "match": [["angel", "a messenger from God"], ["servant", "one who is ready to serve"], ["believe", "to trust something is true"], ["Christ", "God's chosen one"]], "memory": [["Mary", "Said yes to God"], ["Martha", "Welcomed Jesus home"], ["😇", "Gabriel"], ["🍞", "Making a meal"]]}, {"title": "Listening and Telling", "women": [{"name": "Mary of Bethany", "emoji": "👂", "story": ["Mary was Martha's sister.", "When Jesus visited,", "she sat at his feet", "and listened closely.", "Jesus said", "she had chosen what was good.", "Another day,", "she poured costly perfume", "on his feet", "to honor him."], "verse": "She had a sister named Mary, who sat at the Lord's feet listening to His message.", "ref": "Luke 10:39", "word": "honor", "mean": "to show great respect", "where": "At school", "ask": "The teacher is giving directions. A friend starts whispering. What will Nia do?", "choices": [["Keep listening and talk with her friend later", "Nia knows just what to do, and she can help her friend too."], ["Whisper back", "They both miss the directions."], ["Shout at her friend to be quiet", "The whole class turns, and her friend feels embarrassed."]], "lesson": "Listening well is a way to show respect."}, {"name": "Mary Magdalene", "emoji": "🌅", "story": ["Mary Magdalene followed Jesus.", "After he died on the cross,", "she went to his tomb", "early in the morning.", "The stone had been moved.", "She cried.", "Then Jesus said her name,", "and she knew he was alive!", "She ran to tell the other followers."], "verse": "Mary Magdalene went and announced to the disciples, \"I have seen the Lord!\"", "ref": "John 20:18", "word": "witness", "mean": "a person who tells what she has seen", "where": "At home", "ask": "A lamp got broken. Nia saw it happen, and her brother is being blamed. What will Nia do?", "choices": [["Kindly tell the truth about what she saw", "Mom listens. Her brother is treated fairly."], ["Stay quiet", "Her brother gets in trouble for something he did not do."], ["Make up a story", "The story gets tangled, and Mom is not sure what to believe."]], "lesson": "A good witness tells the truth."}], "match": [["honor", "to show great respect"], ["witness", "one who tells what she saw"], ["tomb", "a place where a body is laid"], ["disciple", "a follower who learns"]], "memory": [["Mary of Bethany", "Sat and listened"], ["Mary Magdalene", "Told the good news"], ["🌅", "Early morning"], ["👂", "Listening"]]}, {"title": "Teaching and Serving", "women": [{"name": "Priscilla", "emoji": "⛺", "story": ["Priscilla and her husband, Aquila,", "made tents for their work.", "They loved God.", "They heard a man named Apollos", "speaking boldly about Jesus.", "He did not know the whole message.", "They did not make fun of him.", "They took him in", "and explained God's way", "more clearly."], "verse": "When Priscilla and Aquila heard him, they took him in and explained to him the way of God more accurately.", "ref": "Acts 18:26", "word": "explain", "mean": "to make something clear", "where": "At school", "ask": "A classmate reads a word wrong out loud. Nia knows the word. What will Nia do?", "choices": [["Wait, then quietly offer to help", "Her classmate feels safe and learns the word."], ["Call out, \"That's wrong!\"", "Her classmate's face gets hot, and he stops reading."], ["Giggle", "Others giggle too. Reading feels scary for him now."]], "lesson": "Teach with gentleness."}, {"name": "Tabitha", "emoji": "🧵", "story": ["Tabitha lived in the town of Joppa.", "She was also called Dorcas.", "She was always doing kind things.", "She made clothes", "for widows who needed them.", "She became sick and died,", "and her friends were very sad.", "Peter prayed,", "and God gave her life again.", "Many people came to believe."], "verse": "In Joppa there was a disciple named Tabitha (which is translated as Dorcas), who was always occupied with works of kindness and charity.", "ref": "Acts 9:36", "word": "charity", "mean": "loving help given to people in need", "where": "At home", "ask": "Nia has a coat that no longer fits. What will Nia do?", "choices": [["Ask a parent to help give it to someone who needs it", "Someone will be warm this winter because Nia shared."], ["Leave it on the floor", "It gets dusty and helps no one."], ["Throw it in the trash", "A good coat is wasted."]], "lesson": "Use what you have to help others."}], "match": [["explain", "to make something clear"], ["charity", "loving help for people in need"], ["widow", "a woman whose husband has died"], ["bold", "brave and not shy"]], "memory": [["Priscilla", "Taught Apollos"], ["Tabitha", "Made clothes"], ["⛺", "Tents"], ["🧵", "Sewing"]]}];
 function scene(n){
- const sky=["#2b2f8f","#5b3fb0","#e0527a","#ff9f43","#35b7ff"][n];
- const win=n==4?"#ffe600":"#23233a";
- const cap=n==4?"WE DID IT!":n?"IT'S GLOWING!":"THE LANTERN IS OUT!";
- const label=`Comic picture: Nia points up at the mountain lantern, holding her teddy bear. ${n==4?"The lantern is blazing and the village windows are lit.":n?"The lantern is glowing. "+n+" of 4 games done.":"The lantern is dark."}`;
- let rays="";for(let i=0;i<24;i+=2){const a=i*Math.PI/12,b=(i+1)*Math.PI/12,p=t=>`${(285+420*Math.cos(t)).toFixed(0)} ${(80+420*Math.sin(t)).toFixed(0)}`;rays+=`M285 80L${p(a)}L${p(b)}z`}
- const house=(x,y)=>`<path d="M${x-3} ${y}l20-18 20 18z" fill="#e8384f"/><rect x="${x}" y="${y}" width="34" height="25" fill="#fff1d0"/><rect x="${x+11}" y="${y+7}" width="12" height="11" fill="${win}"/>`;
- const star=Array.from({length:24},(_,k)=>{const r=k%2?20+n*4:30+n*8,a=k*Math.PI/12;return `${(285+r*Math.cos(a)).toFixed(1)},${(82+r*Math.sin(a)).toFixed(1)}`}).join(" ");
- const burst=n?`<polygon points="${star}" fill="#ffe600"/>`:"";
+ const lamps=[0,1,2,3,4].map(i=>`<g transform="translate(${212+i*38} 68)">${i<n?'<circle r="19" fill="#ffe600"/>':''}<path d="M-9-12h18l-4-8h-10z" fill="#e8384f"/><rect x="-8" y="-12" width="16" height="22" fill="${i<n?"#fff6a8":"#6d7290"}"/><rect x="-11" y="10" width="22" height="6" fill="#e8384f"/></g>`).join("");
  const d=document.createElement("div");
- d.innerHTML=`<svg viewBox="0 0 400 270" role="img" aria-label="${label}" style="display:block;width:100%;height:auto;margin-top:8px;background:#111">
- <defs><pattern id="dots" width="9" height="9" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="1.8" fill="#000" opacity=".18"/></pattern></defs>
- <rect width="400" height="270" fill="${sky}"/>
- <path d="${rays}" fill="#fff" opacity="${.08+n*.04}"/>
- <rect width="400" height="270" fill="url(#dots)"/>
+ d.innerHTML=`<svg viewBox="0 0 400 270" role="img" aria-label="Comic picture: Nia points to a shelf of five lamps, holding her teddy bear beside an open Bible. ${n} of 5 lamps are lit." style="display:block;width:100%;height:auto;margin-top:8px;background:#111">
+ <rect width="400" height="270" fill="${["#2b2f8f","#5b3fb0","#8a4bb5","#e0527a","#ff9f43","#35b7ff"][n]}"/>
  <g stroke="#111" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
- <path d="M140 232L285 100 410 205V270H140z" fill="#8a63d2"/>
- <path d="M258 125L285 100 314 124 300 120 290 134 278 120z" fill="#fff"/>
- <path d="M-5 200Q90 160 190 215T405 205V275H-5z" fill="#2fbf71"/>
- ${burst}
- <path d="M276 59q9-14 18 0" fill="none"/><path d="M267 70l18-13 18 13z" fill="#e8384f"/><rect x="272" y="70" width="26" height="30" fill="${n?"#fff6a8":"#6d7290"}"/><path d="M285 70v30"/><rect x="267" y="100" width="36" height="9" fill="#e8384f"/>
- ${house(266,212)}${house(312,222)}${house(356,206)}
- <path d="M-5 250Q120 228 230 256T405 248V275H-5z" fill="#178a57"/>
+ <path d="M192 86h200v10H192z" fill="#b9773f"/>${lamps}
+ <path d="M-5 236h410v40H-5z" fill="#c98b4e"/>
+ <path d="M238 222q30-16 62 0q32-16 62 0v38q-30-14-62 0q-32-14-62 0z" fill="#fff8e6"/><path d="M300 222v38" fill="none"/>
+ <path d="M250 232h36M250 242h36M314 232h36M314 242h36" fill="none" stroke-width="2"/>
  <circle cx="68" cy="108" r="19" fill="#2b1b17"/><circle cx="134" cy="108" r="19" fill="#2b1b17"/>
  <path d="M86 225L72 250M112 225l18 23" stroke="#111" stroke-width="21"/><path d="M86 225L72 250M112 225l18 23" stroke="#2457c5" stroke-width="13"/>
  <path d="M60 255h18M126 253h18" stroke="#111" stroke-width="14"/>
@@ -156,84 +63,79 @@ function scene(n){
  <circle cx="179" cy="128" r="9" fill="#bd8259"/><path d="M182 122l10-10" stroke="#111" stroke-width="9"/><path d="M182 122l10-10" stroke="#bd8259" stroke-width="3"/>
  <g transform="translate(150 204)" fill="#c98b4e"><circle cx="-14" cy="-28" r="8"/><circle cx="14" cy="-28" r="8"/><ellipse cy="18" rx="18" ry="20"/><circle cy="-15" r="19"/><circle cx="-13" cy="37" r="8"/><circle cx="13" cy="37" r="8"/><ellipse cy="-8" rx="9" ry="7" fill="#f6dcae" stroke-width="2.5"/><g fill="#111" stroke="none"><circle cx="-7" cy="-19" r="3"/><circle cx="7" cy="-19" r="3"/><ellipse cy="-10" rx="3.5" ry="2.5"/></g></g>
  <path d="M80 176Q84 214 138 206" fill="none" stroke="#111" stroke-width="19"/><path d="M80 176Q84 214 138 206" fill="none" stroke="#ffc400" stroke-width="11"/><circle cx="140" cy="206" r="8" fill="#bd8259"/>
- <rect x="10" y="10" width="${cap.length*13+28}" height="36" fill="#fff"/>
- </g>
- <text x="24" y="34" font-family="Verdana,Arial,sans-serif" font-size="17" font-weight="bold" letter-spacing=".5" fill="#111">${cap}</text>
+ <rect x="10" y="10" width="200" height="34" fill="#fff"/></g>
+ <text x="22" y="33" font-family="Verdana,Arial,sans-serif" font-size="16" font-weight="bold" fill="#111">${n===5?"All lamps lit!":"Let's learn, Pip!"}</text>
  <rect x="3" y="3" width="394" height="264" fill="none" stroke="#111" stroke-width="6"/></svg>`;
  return d.firstElementChild;
 }
+
+let st={done:{},size:20,space:.04,rate:.8};
+try{Object.assign(st,JSON.parse(localStorage.getItem("faithquest")||"{}"))}catch(e){}
+const save=()=>{try{localStorage.setItem("faithquest",JSON.stringify(st))}catch(e){}};
+const app=document.getElementById("app"),canSpeak="speechSynthesis"in window;
+let token=0;
+function stop(){token++;if(canSpeak)speechSynthesis.cancel()}
+function say(t,onend){if(!canSpeak)return;const u=new SpeechSynthesisUtterance(t);u.rate=st.rate;u.lang="en-US";if(onend)u.onend=onend;speechSynthesis.speak(u)}
+function el(tag,a={},...kids){const n=document.createElement(tag);for(const[k,v]of Object.entries(a)){if(k.startsWith("on"))n[k]=v;else if(v!==false&&v!=null)n.setAttribute(k,v===true?"":v)}n.append(...kids.filter(k=>k!=null&&k!==false));return n}
+const btn=(t,fn,a={})=>el("button",{type:"button",onclick:fn,...a},t);
+const listen=(t,label="🔊 Hear it")=>canSpeak?btn(label,()=>{stop();say(t)},{class:"hear"}):null;
+const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+function apply(){const r=document.documentElement.style;r.setProperty("--size",st.size+"px");r.setProperty("--space",st.space+"em")}
+function screen(...k){stop();app.replaceChildren(...k.filter(Boolean));window.scrollTo(0,0)}
+const directions=t=>[el("div",{class:"msg"},t),el("div",{class:"row"},listen(t,"🔊 Hear the directions"))];
+function frame(c,step,title,help,...body){screen(el("div",{class:"row"},btn("← Map",home)),el("h1",{},title),el("p",{},`${CH[c].title}: step ${step+1} of 6`),...directions(help),...body)}
+const next=(c,step,label="Next →")=>btn(label,()=>go(c,step+1),{class:"primary"});
+function go(c,step){if(step<4){const w=CH[c].women[step>>1];(step%2?choose:story)(c,step,w)}else if(step==4)match(c,step);else if(step==5)memory(c,step);else win(c)}
+function story(c,step,w){
+ const spans=w.story.map(p=>el("span",{},p)),text=el("p",{});spans.forEach(s=>text.append(s," "));
+ const lines=btn("One phrase per line",()=>{const on=spans[0].style.display!=="block";spans.forEach(s=>s.style.display=on?"block":"inline");lines.textContent=on?"Show as a paragraph":"One phrase per line"});
+ const clear=()=>spans.forEach(s=>s.classList.remove("hl"));
+ const read=()=>{stop();const mine=token,run=k=>{if(mine!==token)return;clear();if(k>=spans.length)return;spans[k].classList.add("hl");say(w.story[k],()=>run(k+1))};run(0)};
+ frame(c,step,`${w.emoji} Meet ${w.name}`,"Read the story. Then read the Bible verse. Tap Next when you are ready.",
+  el("div",{class:"card"},el("div",{class:"row"},canSpeak?btn("▶ Read with me",read):null,canSpeak?btn("■ Stop",()=>{stop();clear()}):null,lines),text),
+  el("div",{class:"card"},el("h2",{},w.ref+" (BSB)"),el("blockquote",{},w.verse),el("div",{class:"row"},listen(w.verse,"🔊 Hear the verse"))),
+  el("div",{class:"card"},el("h2",{},"Word to know: "+w.word),el("p",{},w.mean),el("div",{class:"row"},listen(w.word+". "+w.mean))),
+  next(c,step))
+}
+function choose(c,step,w){
+ const out=el("div",{class:"msg","aria-live":"polite"}),after=el("div",{}),list=el("div",{class:"col"});
+ shuffle(w.choices).forEach(ch=>{const good=ch===w.choices[0],row=el("div",{class:"row"});const b=btn(ch[0],()=>{
+  list.querySelectorAll(".pick").forEach(x=>x.classList.remove("sel"));b.classList.add("sel");stop();
+  out.replaceChildren(el("p",{},el("strong",{},"What happens: "),ch[1]),good?el("p",{class:"good"},w.lesson):el("p",{class:"try"},"Try another path. How could Nia show what she is learning?"),el("div",{class:"row"},listen(ch[1]+(good?" "+w.lesson:" Try another path."))||""));
+  if(good){b.classList.add("done");after.replaceChildren(next(c,step))}},{class:"pick"});
+  row.append(b);const h=listen(ch[0],"🔊");if(h){h.setAttribute("aria-label","Hear: "+ch[0]);row.append(h)}list.append(row)});
+ frame(c,step,`Choose Nia's path`,"Tap a choice to see what happens. You can try them all.",
+  el("div",{class:"card"},el("h2",{},w.where),el("p",{},w.ask),el("div",{class:"row"},listen(w.ask)),list,out,after))
+}
+function match(c,step){
+ let pick=null,left=4;const msg=el("div",{class:"msg","aria-live":"polite"}),after=el("div",{});
+ const words=shuffle(CH[c].match).map(p=>btn(p[0],e=>{words.forEach(x=>x.classList.remove("sel"));pick=p;e.currentTarget.classList.add("sel");msg.textContent="Now tap the meaning of "+p[0]+".";stop();say(p[0])}));
+ const means=shuffle(CH[c].match).map(p=>btn(p[1],e=>{const b=e.currentTarget;stop();say(p[1]);
+  if(!pick){msg.textContent="Tap a word first.";return}
+  if(pick!==p){msg.textContent="Good try. Pick another meaning.";return}
+  const w=words.find(x=>x.textContent===p[0]);[w,b].forEach(x=>{x.disabled=true;x.classList.remove("sel");x.classList.add("done")});pick=null;left--;msg.textContent="Yes! "+p[0]+" means "+p[1]+".";
+  if(!left)after.replaceChildren(next(c,step))}));
+ frame(c,step,"Word Match","Tap a word. Then tap its meaning.",el("h2",{},"Words"),el("div",{class:"cards"},...words),el("h2",{},"Meanings"),el("div",{class:"col"},...means),msg,after)
+}
+function memory(c,step){
+ let open=[],found=0,wait=false;const msg=el("div",{class:"msg","aria-live":"polite"}),after=el("div",{});
+ const cards=shuffle(CH[c].memory.flatMap((p,i)=>p.map(t=>({t,i})))).map((card,n)=>{const b=btn("?",()=>{
+  if(wait||open.some(o=>o.b===b))return;b.textContent=card.t;b.setAttribute("aria-label",card.t);open.push({b,card});stop();say(card.t);
+  if(open.length<2)return;const[x,y]=open;
+  if(x.card.i===y.card.i){[x.b,y.b].forEach(z=>{z.disabled=true;z.classList.add("done")});open=[];msg.textContent="A match: "+x.card.t+" and "+y.card.t+".";if(++found===4)after.replaceChildren(next(c,step,"Finish ⭐"))}
+  else{wait=true;msg.textContent="Not a pair. Look, then tap Turn back.";after.replaceChildren(btn("Turn back",()=>{[x,y].forEach(o=>{o.b.textContent="?";o.b.setAttribute("aria-label","Hidden card "+o.b.dataset.n)});open=[];wait=false;msg.textContent="";after.replaceChildren()},{class:"primary"}))}
+ },{"aria-label":"Hidden card "+(n+1),"data-n":n+1});b.dataset.key=card.i;return b});
+ frame(c,step,"Memory Cards","Tap two cards. Find the ones that go together, like a name and what she did.",el("div",{class:"cards"},...cards),msg,after)
+}
+function win(c){st.done[c]=true;save();screen(el("div",{class:"row"},btn("← Map",home)),scene(Object.keys(st.done).length),el("h1",{},"Chapter complete!"),el("div",{class:"card"},el("p",{},`You met ${CH[c].women.map(w=>w.name).join(" and ")}.`),el("p",{},"Think and tell: Which one will you try to be like this week? How?"),btn("Back to the map",home,{class:"primary"})))}
+function picker(label,opts,val,fn){return el("label",{},label+" ",el("select",{onchange:e=>{fn(+e.target.value);save();apply()}},...opts.map(([v,t])=>el("option",{value:v,selected:v==val},t))))}
 function home(){
- const L=LEVELS[st.level];
- screen(scene(GAMES.filter(g=>st.done[st.level+g[0]]).length),el("h1",{},"Nia and Pip: The Lantern Trail"),
- el("p",{},"The mountain lantern has gone out. Help Nia and her stuffed teddy bear, Pip, light it again. Each game you finish adds a friend to the backpack."),
- guide(),
- el("h2",{},"Step 1: Tap a level"),
- el("div",{class:"row"},...LEVELS.map((l,i)=>btn(l.name,()=>{st.level=i;save();home()},{class:i==st.level?"primary":"","aria-pressed":String(i==st.level)}))),
- el("p",{class:"small"},`${L.name}: ${L.note}`),
- el("h2",{},"Step 2: Tap a game"),
- el("div",{class:"col"},...GAMES.map(([id,name,desc,pal])=>btn(`${st.done[st.level+id]?"⭐ ":""}${name}: ${desc}`,()=>({build,clue,spell,story})[id](0)))),
- el("div",{class:"card"},el("h2",{},"Backpack"),el("p",{},GAMES.filter(g=>st.done[st.level+g[0]]).map(g=>g[3]).join("  ")||"Empty for now. Pip is waiting for friends.")),
- el("div",{class:"card"},el("h2",{},"Make it comfortable"),el("div",{class:"row"},
-  picker("Text size",[[18,"Small"],[20,"Medium"],[24,"Large"],[28,"Extra large"]],st.size,v=>st.size=v),
-  picker("Letter space",[[0,"Normal"],[.04,"A little more"],[.1,"Wide"]],st.space,v=>st.space=v),
-  canSpeak?picker("Voice speed",[[.6,"Slow"],[.8,"Steady"],[1,"Normal"]],st.rate,v=>st.rate=v):null)));
-}
-function win(id){st.done[st.level+id]=true;save();const g=GAMES.find(x=>x[0]==id);screen(head("You did it!"),el("div",{class:"card"},el("p",{},`${g[3]} A new friend climbs into the backpack. You stuck with it, and that is courage.`),btn("Back to the map",home,{class:"primary"})))}
-const nextBtn=fn=>btn("Next →",fn,{class:"primary"});
-function build(i){
- const L=LEVELS[st.level],it=L.words[i];let picked=[];
- const tiles=shuffle([...it.parts,...shuffle(L.extra.filter(x=>!it.parts.includes(x))).slice(0,2)]);
- const slot=el("div",{class:"slot","aria-live":"polite"}),msg=el("div",{class:"msg","aria-live":"polite"}),after=el("div",{class:"row"}),bank=el("div",{class:"row"});
- const draw=()=>{slot.replaceChildren(...picked.map((p,k)=>btn(p.t,()=>{p.b.disabled=false;picked.splice(k,1);draw()})));if(!picked.length)slot.append("Tap the parts in order")};
- tiles.forEach(t=>{const b=btn(t,()=>{b.disabled=true;picked.push({t,b});msg.textContent="";draw()});bank.append(b)});
- const check=btn("Check",()=>{
-  if(picked.map(p=>p.t).join("+")===it.parts.join("+")){
-   [...bank.children,...slot.children].forEach(b=>b.disabled=true);check.disabled=true;
-   msg.replaceChildren(el("div",{class:"good"},`Yes! ${it.w}`),el("div",{},it.parts.map((p,k)=>`${p} = ${it.means[k]}`).join("  •  ")),el("div",{},it.ex));
-   after.append(...[listen(`${it.w}. ${it.ex}`),nextBtn(()=>i+1<L.words.length?build(i+1):win("build"))].filter(Boolean));
-  }else msg.replaceChildren(el("span",{class:"try"},"Not yet. "),`The first part is "${it.parts[0]}". Tap a part in the box to take it back.`);
- },{class:"primary"});
- draw();
- screen(head("Word Forge",i,L.words.length),el("div",{class:"card"},el("p",{},`Build a word that means: ${it.clue}.`),el("div",{class:"row"},listen(`Build a word that means ${it.clue}`)),slot,bank,el("div",{class:"row"},check),msg,after));
-}
-function quiz(box,choices,why,onRight){
- const msg=el("div",{class:"msg","aria-live":"polite"}),col=el("div",{class:"col"});
- shuffle(choices).forEach(c=>{const row=el("div",{class:"row"});const b=btn(c,()=>{
-  if(c===choices[0]){b.classList.add("right");col.querySelectorAll("button.pick").forEach(x=>x.disabled=true);msg.replaceChildren(el("span",{class:"good"},"Yes! "),why);onRight()}
-  else{b.disabled=true;msg.replaceChildren(el("span",{class:"try"},"Good try. "),"Read it once more and hunt for a clue.")}
- },{class:"pick"});row.append(b);const h=listen(c,"🔊");if(h){h.setAttribute("aria-label","Hear: "+c);row.append(h)}col.append(row)});
- box.append(col,msg);
-}
-function clue(i){
- const L=LEVELS[st.level],it=L.clues[i],pair=it.w.includes(" or ");
- const box=el("div",{class:"card"},el("p",{},it.s),el("div",{class:"row"},listen(it.s)),el("h2",{},pair?"Pick one:":`What does "${it.w}" mean?`));
- quiz(box,it.choices,it.why,()=>box.append(nextBtn(()=>i+1<L.clues.length?clue(i+1):win("clue"))));
- screen(head("Trail Clues",i,L.clues.length),box);
-}
-function spell(i){
- const L=LEVELS[st.level],it=L.words[i];let tries=0;
- const box=el("div",{class:"card"});
- const look=()=>{box.replaceChildren(el("p",{},"1. Look. Say each part out loud."),el("h2",{},it.parts.join(" · ")),el("p",{},`${it.w}: ${it.clue}.`),el("div",{class:"row"},listen(it.w),btn("Hide it. I'm ready to spell",type,{class:"primary"})))};
- const type=()=>{stop();const input=el("input",{type:"text",autocomplete:"off",autocorrect:"off",autocapitalize:"none",spellcheck:"false","aria-label":"Type the word"}),msg=el("div",{class:"msg","aria-live":"polite"}),after=el("div",{class:"row"});let solved=false;
-  const check=()=>{if(solved)return;const v=input.value.trim().toLowerCase();if(!v)return;
-   if(v===it.w){solved=true;input.disabled=true;msg.replaceChildren(el("span",{class:"good"},"Bridge plank placed! "),it.parts.join(" + ")+" = "+it.w);after.append(nextBtn(()=>i+1<L.words.length?spell(i+1):win("spell")))}
-   else{tries++;let k=0,pos=0;while(k<it.parts.length&&v.startsWith(it.parts[k],pos)){pos+=it.parts[k].length;k++}
-    msg.replaceChildren(el("span",{class:"try"},"Almost. "),k<it.parts.length?`Check part ${k+1}.`:"There are some extra letters at the end.",tries>1?` The parts are ${it.parts.join(" · ")}.`:"")}};
-  input.onkeydown=e=>{if(e.key==="Enter")check()};
-  box.replaceChildren(...[el("p",{},"2. Spell the word that means: "+it.clue+"."),input,el("div",{class:"row"},listen(it.w,"🔊 Hear the word"),btn("Check",check,{class:"primary"}),btn("Peek again",look)),msg,after].filter(Boolean));input.focus()};
- look();screen(head("Spell Bridge",i,L.words.length),box);
-}
-function story(_,fact){
- const S=LEVELS[st.level][fact?"fact":"story"];
- const spans=S.text.map(p=>el("span",{},p));
- const text=el("p",{});spans.forEach(s=>text.append(s," "));
- const lines=btn("Show one phrase per line",()=>{const on=spans[0].style.display!=="block";spans.forEach(s=>{s.style.display=on?"block":"inline"});lines.textContent=on?"Show as a paragraph":"Show one phrase per line"});
- const read=()=>{stop();const mine=token;const step=k=>{if(mine!==token)return;spans.forEach(s=>s.classList.remove("hl"));if(k>=spans.length)return;spans[k].classList.add("hl");say(S.text[k],()=>step(k+1))};step(0)};
- const q=n=>{const box=el("div",{class:"card"},el("h2",{},`Question ${n+1} of ${S.qs.length}`),el("p",{},S.qs[n][0]),el("div",{class:"row"},listen(S.qs[n][0])));
-  quiz(box,S.qs[n][1],fact?"You used the facts well.":"You found it in the story.",()=>box.append(nextBtn(()=>n+1<S.qs.length?qa.replaceChildren(q(n+1)):fact?win("story"):story(0,true))));return box};
- const qa=el("div",{});
- const start=btn("I read it twice. Ask me!",()=>{start.disabled=true;qa.replaceChildren(q(0))},{class:"primary"});
- screen(head("Story Lantern"),el("p",{},el("strong",{},fact?"Part 2 of 2: True facts":"Part 1 of 2: Story")),el("div",{class:"card"},el("h2",{},S.title),el("p",{class:"small"},"Listen once while you follow along. Then read it aloud yourself."),el("div",{class:"row"},canSpeak?btn("▶ Read with me",read):null,canSpeak?btn("■ Stop",()=>{stop();spans.forEach(s=>s.classList.remove("hl"))}):null,lines),text),el("div",{class:"row"},start),qa);
+ const n=Object.keys(st.done).length,intro="Nia and her teddy bear, Pip, are learning about women in the Bible. Finish a chapter to light a lamp.";
+ screen(scene(n),el("h1",{},"Nia and Pip: Women of Faith"),el("p",{},intro),
+  ...directions("Tap a chapter. Follow the directions on each page. Tap Next to keep going. Tap Map to come back."),
+  el("h2",{},"Pick a chapter"),el("div",{class:"col"},...CH.map((c,i)=>btn(`${st.done[i]?"⭐ ":""}${i+1}. ${c.title}: ${c.women.map(w=>w.name).join(" and ")}`,()=>go(i,0)))),
+  el("div",{class:"card"},el("h2",{},"Make it comfortable"),el("div",{class:"row"},picker("Text size",[[18,"Small"],[20,"Medium"],[24,"Large"],[28,"Extra large"]],st.size,v=>st.size=v),picker("Letter space",[[0,"Normal"],[.04,"A little more"],[.1,"Wide"]],st.space,v=>st.space=v),canSpeak?picker("Voice speed",[[.6,"Slow"],[.8,"Steady"],[1,"Normal"]],st.rate,v=>st.rate=v):null)),
+  el("p",{class:"small"},"Bible verses are from the Berean Standard Bible (BSB). Stories are retold in simple words."))
 }
 apply();home();
 </script>
